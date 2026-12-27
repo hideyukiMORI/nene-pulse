@@ -5,7 +5,7 @@
 「意図した規則 ID（または道具の規則名）で落ちること」を出力から確かめる。仕込まない複製（対照）では `make check` が
 exit 0 になることも確かめる。作業木そのものには触れない。
 
-違反を仕込むには Swift のソースが要るので、どの証明も同じ「足場」（依存グラフの正本どおりの 6 target と Core のテスト target・
+違反を仕込むには Swift のソースが要るので、どの証明も同じ「足場」（依存グラフの正本どおりの 6 target と Core・Engine のテスト target・
 規則に沿った最小のソース）を置いてから 1 か所だけ壊す。足場は証明のための一時物で、作業木には入れない。
 
 移植元: NeNe Bolt eng/prove-gates.py（コミット 705eb67。Bolt は NeNe Swarm の 14f3283 から、Swarm は NeNe Poker の 13d7e53 から移植した）。
@@ -39,6 +39,7 @@ TARGETS = {
     "NeNePulseTerminal": ("target", '"NeNePulseRender"'),
     "NeNePulseProbe": ("target", '"NeNePulseCore"'),
     "NeNePulseCoreTests": ("testTarget", '"NeNePulseCore"'),
+    "NeNePulseEngineTests": ("testTarget", '"NeNePulseCore", "NeNePulseEngine"'),
     "nene-pulse": ("executableTarget",
                     '"NeNePulseCore", "NeNePulseEngine", "NeNePulseRender", "NeNePulseTerminal", "NeNePulseProbe"'),
 }
@@ -388,8 +389,8 @@ PROOFS: list[Proof] = [
           expect_all=[rf"\({rule}\)" for rule in LINT_RULES]),
     Proof("P47", ["QLT-002"], "ソースの無いテスト target を manifest に足す（SwiftPM 自身が警告を出し、コンパイラの警告エラーの外にある）",
           lambda r: (edit(r, "Package.swift", "    targets: [",
-                          f'    targets: [\n        .testTarget(name: "NeNePulseEngineTests", dependencies: ["NeNePulseCore", "NeNePulseEngine"], {SETTINGS}),'),
-                     (r / "Tests/NeNePulseEngineTests").mkdir(parents=True)),
+                          f'    targets: [\n        .testTarget(name: "NeNePulseRenderTests", dependencies: ["NeNePulseCore", "NeNePulseEngine", "NeNePulseRender"], {SETTINGS}),'),
+                     (r / "Tests/NeNePulseRenderTests").mkdir(parents=True)),
           r"swift-strict: SwiftPM かコンパイラが警告を出した"),
     Proof("P48", ["QLT-001"], "履歴のテストの期待する件数を 1 つ変える（make check の中で swift test が実際に回って落ちること）",
           lambda r: edit(r, "Tests/NeNePulseCoreTests/RingBufferTests.swift", "#expect(buffer.count == 240)\n", "#expect(buffer.count == 241)\n"),
