@@ -157,6 +157,6 @@ Waivers: none | WVR-NNNN
 
 現在のタスクは [docs/todo/current.md](docs/todo/current.md)。GitHub Issue が正で、そこは要約。
 
-- 動くもの: `make check`（target は 0 本・製品コードは無い）
-- 動かないもの: 製品そのもの。Phase 3 の最初は「`/proc` のテキストの解析（Core だけ・画面なし）」で、REQUIREMENTS 第 3 節の解析の不変条件のテストから入れる
+- 動くもの: `make check`（Core の `/proc` の解析・千分率の型・容量固定の履歴とそのテスト）
+- 動かないもの: 製品そのもの（実行ファイルは無い）。次は Engine の差分（使用率・転送速度）と画面状態の遷移で、REQUIREMENTS 第 3 節の不変条件のテストから入れる
 - 施主の決定は [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) にそろっている。決定を覆したくなった点や、要件に無い機能を足したくなった点は、自分で決めずに施主に聞く
