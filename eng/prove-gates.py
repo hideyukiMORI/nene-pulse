@@ -442,7 +442,19 @@ PROOFS: list[Proof] = [
 
 
 # 複製した木では再現できない（GitHub 側の）証明。観察した日・run・出力をそのまま書く。
-MANUAL: list[dict] = []
+MANUAL: list[dict] = [
+    {"id": "P43", "rules": ["GIT-004"],
+     "violation": "ruleset が `main` に効いていることを読み戻し、必須 check の失敗した PR がマージできないことを見る"
+                  "（`main` への直接 push と force push の試行は、公開リポジトリの `main` を壊しうるので行っていない）",
+     "command": "`gh api repos/hideyukiMORI/nene-pulse/rules/branches/main`・`gh pr view 2`（2026-12-27）",
+     "evidence": "`main` に効く規則は ruleset 30632311 の `deletion`・`non_fast_forward`・`pull_request`（squash のみ）・`required_status_checks`（`check`）の 4 つ。"
+                 "PR #2 の head b6349e9 は必須 check `check` が FAILURE で `mergeStateStatus` が `BLOCKED`"},
+    {"id": "P46", "rules": ["QLT-012"],
+     "violation": "draft の PR に push する（CI のジョブはスキップでなく失敗し、PR はマージできない）",
+     "command": "GitHub Actions run 52121714875（PR #2・head b6349e9・2026-12-27T14:19Z）",
+     "evidence": "step `eng/ci-require-ready.sh true` が `ci: PR が draft なのでフルゲートを回さない。Ready にすると回る（QLT-012）` で exit 1。"
+                 "必須 check `check` は FAILURE・`mergeStateStatus` は `BLOCKED`"},
+]
 FAMILIES = ["ARC", "SWF", "QLT", "CNF", "GIT"]
 
 

@@ -198,7 +198,7 @@ CNF-006 が「本文に定義があるのにここに行が無い」「本文と
 | GIT-001 | planned | PR テンプレートの `Closes #N`（検査は無い） |
 | GIT-002 | planned | ruleset で `main` を保護（ブランチ名の形の検査は無い） |
 | GIT-003 | active | `.githooks/commit-msg`＋`make commits`（PR の全コミット） |
-| GIT-004 | planned | ruleset（PR 必須・squash のみ・必須 check）は作った。必須 check の失敗した PR がマージできないことを見てから active にする（gate-proofs 第 4 節） |
+| GIT-004 | active | ruleset（PR 必須・squash のみ・必須 check） |
 | GIT-005 | planned | PR タイトルの検査は無い |
 | QLT-001 | active | CNF-018＋`eng/install-tools.sh` |
 | QLT-002 | active | CNF-009＋`eng/swift-strict.sh`＋`swift-format --strict`＋SwiftLint `strict` |

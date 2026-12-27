@@ -48,7 +48,7 @@ Conventional Commits を、この正確な形で書く。
 PR には目的・変更の要約・使った正典経路・規則 ID・検証結果・waiver・残るリスク・`Closes #N` を書く（DEVELOPMENT_WORKFLOW 第 7 節）。
 実装中とレビュー中は draft。Draft → Ready がフルゲートの要求である。
 
-- 機械強制: **planned**（ruleset は作った: PR 必須・squash のみ・必須 check・force push と削除の禁止。必須 check の失敗した PR がマージできないことを見てから active にする・gate-proofs 第 4 節）。PR 本文の中身はレビュー事項
+- 機械強制: **active** → ruleset（PR 必須・squash のみ・必須 check・force push と削除の禁止）。PR 本文の中身はレビュー事項
 
 ### GIT-005 — PR のタイトルは GIT-003 の件名と同じ形
 
