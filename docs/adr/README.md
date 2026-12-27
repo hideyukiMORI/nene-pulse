@@ -20,3 +20,4 @@ ADR は「なぜそう決めたか」「何を却下したか」を書く。
 | [0002](0002-swift-testing-only.md) | テスト枠組みは Swift Testing だけにする | 受理 |
 | [0003](0003-port-gates-from-bolt.md) | ゲートと規約検査は NeNe Bolt から移植し、名前の検査の語を書き直し、証明はこのリポジトリで取り直す。製品のコードは元のプログラムを規約に合わせて書き直す | 受理 |
 | [0004](0004-target-split-and-dependency-graph.md) | target は Core・Engine・Render・Terminal・Probe・合成ルートの 6 つに分け、`/proc` を読む区画を Probe ただ 1 つにする | 受理 |
+| [0005](0005-terminal-loop-colors-and-first-screen.md) | ループは 1 本で待ち、Ctrl+C はバイトで読み、色は 256 色、置ける文字は幅 1 と分かっている範囲だけにする | 受理 |

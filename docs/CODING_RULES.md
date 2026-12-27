@@ -140,16 +140,15 @@ release 構成の `swift test` でも `@testable import` は効く・X-e / X-f�
 
 並行の形は 1 つ: 合成ルートの 1 本のループが入力と締め切りを待つ。どの target でも `async` / `await` / `Task` / `actor` / スレッド / Dispatch を使わない
 （`Task.sleep` は時計も暗に読む・M5-i）。Core・Engine・Render は同期的な純粋関数だけで書く。
-ループの待ち方（シグナルの受け方とキー入力の待ち方）は Phase 3 の縦切りで決め、ADR に書く。
+ループの待ち方（シグナルは原子的な旗・キー入力は `poll`）は [ADR 0005](adr/0005-terminal-loop-colors-and-first-screen.md) で決めた。
 
 - 機械強制: **active** → CNF-022（並行の語を字句で拒否）＋CNF-011（Dispatch を import の許可リストに入れない）
 
 ### SWF-014 — 日時・数値・文字集合の扱いを一つに固定する
 
-Foundation も FoundationEssentials もどの target からも import しない（許可リストに無い・M5-j）。日時は合成ルートの `ContinuousClock` だけ。
+Foundation も FoundationEssentials もどの target からも import しない（許可リストに無い・M5-j）。経過を測るのは合成ルートの `ContinuousClock` だけ、壁時計（画面の CLOCK の欄）は合成ルートの `WallClock` だけ（ADR 0005）。
 ロケール依存の整形をしない。文字は Swift の `String` / `Character` で扱い、端末へ出すときに UTF-8 にするのは Terminal だけ。
-パネルの文字が何桁を占めるかの前提は Render の 1 か所で決め、ADR に書く
-（East Asian Ambiguous 幅と、端末の「幅の答え」と「描かれる幅」の食い違いの問題）。
+パネルの文字が何桁を占めるかの前提は Render の `Grid.safe` の 1 か所で決める（幅 1 と分かっている範囲だけを置き、ほかは `?`・ADR 0005）。
 
 - 機械強制: **active** → CNF-011（Foundation・FoundationEssentials を許可リストに入れない）＋CNF-012（`Locale` / `TimeZone` / `Date` の名前を拒否）
 

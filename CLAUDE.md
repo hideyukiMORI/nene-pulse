@@ -56,7 +56,7 @@ Core・Engine・Render は標準モジュールを import しない（ARC-003）
 
 ### 文字幅と字形は実機の画面写真で確かめる
 
-1 セルには表示幅 1 の文字だけを置く（FR-12）。Emoji=Yes の文字は前景色が効かない（Gambit ADR 0013）。
+1 セルには表示幅 1 の文字だけを置く（FR-12）。格子に書く経路は必ず `Grid.safe` を通り、幅 1 と分かっていない文字は `?` になる（ADR 0005）。新しい記号を使うなら `Grid.safe` の範囲に足す。Emoji=Yes の文字は前景色が効かない（Gambit ADR 0013）。
 1/8 ブロック（`▏▎▍▌▋▊▉█`）と罫線が 1 桁で描かれることを、実機（Windows Terminal）で確かめてから規則にする。
 
 ### 現在時刻・乱数・環境を読む場所は 1 つしかない
@@ -157,6 +157,6 @@ Waivers: none | WVR-NNNN
 
 現在のタスクは [docs/todo/current.md](docs/todo/current.md)。GitHub Issue が正で、そこは要約。
 
-- 動くもの: `make check`（Core の `/proc` の解析と、Engine の差分・画面状態・キー・雨。どちらもテストつき）
-- 動かないもの: 製品そのもの（実行ファイルは無い）。次は Render（格子・配色・画面の分割・パネル）で、REQUIREMENTS 第 3 節の不変条件のテストから入れる
+- 動くもの: `make check`（テスト 115 件・疑似端末の smoke を含む）・`nene-pulse`（6 つのパネル・テーマ 5 種・デジタルレイン・1 秒に 30 フレーム・ADR 0005）
+- 無いもの: 配布（install.sh・Release）と、Windows Terminal の実機の画面写真（Phase 4）
 - 施主の決定は [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) にそろっている。決定を覆したくなった点や、要件に無い機能を足したくなった点は、自分で決めずに施主に聞く

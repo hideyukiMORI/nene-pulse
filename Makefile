@@ -4,9 +4,9 @@
 BASE ?= origin/main
 SWIFTLINT := .tools/swiftlint
 
-.PHONY: check bootstrap tools build test format lint conformance conformance-test commits
+.PHONY: check bootstrap tools build test smoke format lint conformance conformance-test commits
 
-check: tools build format lint conformance conformance-test test commits
+check: tools build format lint conformance conformance-test test smoke commits
 	@echo "make check: 緑"
 
 bootstrap: tools
@@ -20,6 +20,11 @@ build:
 
 test:
 	eng/swift-strict.sh swift test
+
+# 実行ファイルを疑似端末で動かし、描画・キー・終わり方ごとの端末の復元を見る（FR-15・ADR 0005）。
+smoke:
+	eng/swift-strict.sh swift build -c release --product nene-pulse
+	python3 eng/smoke-terminal.py .build/release/nene-pulse
 
 format:
 	eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format

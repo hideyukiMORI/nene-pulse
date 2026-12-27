@@ -7,9 +7,19 @@ One binary, no external libraries, no ncurses.
 Part of the NeNe series of small Swift terminal programs, alongside [NeNe Bolt](https://github.com/hideyukiMORI/nene-bolt),
 [NeNe Swarm](https://github.com/hideyukiMORI/nene-swarm) and [NeNe Gambit](https://github.com/hideyukiMORI/nene-gambit).
 
-🚧 **Nothing runs yet.** A working prototype exists outside this repository; it is being rewritten target by target to fit the rules.
-So far the `/proc` parsers, the rate calculations (CPU usage, transfer speed, top processes), the screen states, the key bindings
-and the digital rain are in, with their tests. The screen and the executable come next.
+🚧 **It runs, but there is no release yet.** Build it from source with Swift 6.4.1:
+
+```bash
+swift build -c release
+.build/release/nene-pulse            # needs a terminal of at least 80 x 24
+.build/release/nene-pulse --help
+```
+
+Six panels (system, CPU, memory, network, top processes, history), five 256-colour themes, 30 frames a second,
+and only the cells that changed are written. Keys: `q` quit, space pause, `r` reset history, `+` `-` sampling interval,
+`t` theme, `c` `m` sort by CPU or memory, `[` `]` rain density.
+
+It has been checked in a pseudo-terminal only. Screenshots from Windows Terminal and a one-line installer come next.
 
 ## Development
 

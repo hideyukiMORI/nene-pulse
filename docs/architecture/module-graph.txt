@@ -7,7 +7,7 @@
 NeNePulseCore          kind=library     deps=
 NeNePulseEngine        kind=library     deps=NeNePulseCore
 NeNePulseRender        kind=library     deps=NeNePulseCore,NeNePulseEngine
-NeNePulseTerminal      kind=library     deps=NeNePulseRender                                       std=Glibc unsafe=allowed
+NeNePulseTerminal      kind=library     deps=NeNePulseRender                                       std=Glibc,Synchronization unsafe=allowed
 NeNePulseProbe         kind=library     deps=NeNePulseCore                                         std=Glibc unsafe=allowed
 nene-pulse             kind=executable  deps=NeNePulseCore,NeNePulseEngine,NeNePulseRender,NeNePulseTerminal,NeNePulseProbe std=Glibc role=composition-root
 

@@ -383,4 +383,4 @@ X-i〜X-m は、使用率と転送速度を整数で運ぶ判断の材料とし�
 
 - 先行: NENE-PIXEL `docs/ADR`、nene-recall ADR 0010、xi-tools ADR 0001、NeNeCommander ADR-0001、NeNeClock ADR 0001、NeNe Delve ADR 0001、NeNe Gambit ADR 0001、NeNe Reversi ADR 0001、NeNe Igo ADR 0001、NeNe Poker ADR 0001、NeNe Swarm ADR 0001
 - 実測: [docs/quality/phase0-results.json](../quality/phase0-results.json)・`eng/measure-language.py`
-- 移植の記録: [ADR 0003](0003-port-gates-from-swarm.md)
+- 移植の記録: [ADR 0003](0003-port-gates-from-bolt.md)

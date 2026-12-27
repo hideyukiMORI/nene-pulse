@@ -5,11 +5,12 @@
 「意図した規則 ID（または道具の規則名）で落ちること」を出力から確かめる。仕込まない複製（対照）では `make check` が
 exit 0 になることも確かめる。作業木そのものには触れない。
 
-違反を仕込むには Swift のソースが要るので、どの証明も同じ「足場」（依存グラフの正本どおりの 6 target と Core・Engine のテスト target・
-規則に沿った最小のソース）を置いてから 1 か所だけ壊す。足場は証明のための一時物で、作業木には入れない。
+すべての target が作業木にある（Issue #7）ので、証明は本物のソースや設定に違反を 1 か所だけ仕込む。
 
-移植元: NeNe Bolt eng/prove-gates.py（コミット 705eb67。Bolt は NeNe Swarm の 14f3283 から、Swarm は NeNe Poker の 13d7e53 から移植した）。
-証明の番号と意味は兄弟と同じ（ADR 0003）。CNF-023 の証明 P62 の語を替え、GitHub 側の証明はこのリポジトリで観察したものだけを書く。
+移植元: NeNe Bolt eng/prove-gates.py。Issue #1〜#5 は足場の方式（コミット 705eb67）、Issue #7 で全 target がそろったので、
+足場をやめた形（コミット aa15e0a）に移した。証明の番号と意味は兄弟と同じ（ADR 0003）。
+CNF-023 の証明 P62 の語と、本物のソースへの仕込み先（P04・P48・P49 ほか）はこのリポジトリに合わせ、Probe が時計を読む証明 P67 を足した。
+GitHub 側の証明（P43・P46）は、このリポジトリで観察したものだけを書く。公開の証明（P51〜P54）は公開の段（Phase 4）で足す。
 
     python3 eng/prove-gates.py [--only P01 P02 ...]
 """
@@ -32,114 +33,6 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "quality" / "gate-proofs.json"
 SETTINGS = 'swiftSettings: [.treatAllWarnings(as: .error), .enableUpcomingFeature("ExistentialAny")]'
 
-TARGETS = {
-    "NeNePulseCore": ("target", ""),
-    "NeNePulseEngine": ("target", '"NeNePulseCore"'),
-    "NeNePulseRender": ("target", '"NeNePulseCore", "NeNePulseEngine"'),
-    "NeNePulseTerminal": ("target", '"NeNePulseRender"'),
-    "NeNePulseProbe": ("target", '"NeNePulseCore"'),
-    "NeNePulseCoreTests": ("testTarget", '"NeNePulseCore"'),
-    "NeNePulseEngineTests": ("testTarget", '"NeNePulseCore", "NeNePulseEngine"'),
-    "nene-pulse": ("executableTarget",
-                    '"NeNePulseCore", "NeNePulseEngine", "NeNePulseRender", "NeNePulseTerminal", "NeNePulseProbe"'),
-}
-
-SOURCES = {
-    "Sources/NeNePulseCore/Square.swift": """\
-/// 盤面の列の番号。証明用の最小の型。
-public struct Square: Hashable, Sendable {
-    public let index: Int
-
-    private init(index: Int) {
-        self.index = index
-    }
-
-    /// 0〜79 の列を作る。範囲外なら nil。
-    public static func make(_ index: Int) -> Square? {
-        (0..<80).contains(index) ? Square(index: index) : nil
-    }
-}
-""",
-    "Sources/NeNePulseEngine/Pick.swift": """\
-import NeNePulseCore
-
-/// 注入された乱数源から升を選ぶ。証明用の最小の型。
-public enum Pick {
-    /// 0..<count から 1 つ選ぶ。
-    public static func square(count: Int, using generator: inout some RandomNumberGenerator) -> Square? {
-        Square.make(Int.random(in: 0..<count, using: &generator))
-    }
-}
-""",
-    "Sources/NeNePulseRender/Cell.swift": """\
-/// 文字セル 1 つ。証明用の最小の型。
-public struct Cell: Sendable {
-    public let glyph: Character
-
-    /// セルを作る。
-    public init(glyph: Character) {
-        self.glyph = glyph
-    }
-}
-""",
-    "Sources/NeNePulseTerminal/Screen.swift": """\
-import Glibc
-
-/// 端末の大きさを読む。unsafe 系 API を許す区画の証明用。
-public enum Screen {
-    /// 端末の桁数。読めなければ 0。
-    public static func columns() -> Int {
-        var size = winsize()
-        let status = withUnsafeMutablePointer(to: &size) { pointer in
-            ioctl(STDOUT_FILENO, UInt(TIOCGWINSZ), pointer)
-        }
-        return status == 0 ? Int(size.ws_col) : 0
-    }
-}
-""",
-    "Sources/NeNePulseProbe/HostName.swift": """\
-import Glibc
-import NeNePulseCore
-
-/// ホスト名を読む。外の状態を読む区画の証明用。
-public enum HostName {
-    /// ホスト名の長さを升にする。読めなければ nil。
-    public static func square() -> Square? {
-        var buffer = [CChar](repeating: 0, count: 80)
-        let status = gethostname(&buffer, 79)
-        return status == 0 ? Square.make(buffer.prefix { $0 != 0 }.count) : nil
-    }
-}
-""",
-    "Sources/nene-pulse/main.swift": """\
-import NeNePulseCore
-import NeNePulseEngine
-import NeNePulseProbe
-import NeNePulseTerminal
-
-let start = ContinuousClock.now
-var generator = SystemRandomNumberGenerator()
-let square = Pick.square(count: 80, using: &generator)
-let arguments = CommandLine.arguments.count
-let host = HostName.square()
-print(square?.index ?? -1, host?.index ?? -1, Screen.columns(), arguments, ContinuousClock.now - start >= .zero)
-""",
-}
-
-
-def package_swift(extra: dict[str, str] | None = None) -> str:
-    """足場の Package.swift。extra は target 名 → 置き換える `.target(...)` の本文。"""
-    lines = []
-    for name, (kind, deps) in TARGETS.items():
-        default = f'.{kind}(name: "{name}", dependencies: [{deps}], {SETTINGS})'
-        lines.append((extra or {}).get(name, default))
-    body = ",\n        ".join(lines)
-    return (
-        "// swift-tools-version: 6.2\n\nimport PackageDescription\n\nlet package = Package(\n"
-        '    name: "NeNePulse",\n    targets: [\n        ' + body + "\n    ],\n"
-        "    swiftLanguageModes: [.v6]\n)\n"
-    )
-
 
 @dataclass
 class Proof:
@@ -149,7 +42,6 @@ class Proof:
     mutate: Callable[[Path], None]
     expect: str  # 出力に現れるべき正規表現（意図した規則 ID か道具の規則名）
     command: list[str] = field(default_factory=lambda: ["make", "check"])
-    scaffold: bool = True
     expect_exit_zero: bool = False
     expect_all: list[str] = field(default_factory=list)  # 追加で、出力にすべて現れるべき正規表現
 
@@ -245,21 +137,19 @@ def every_lint_rule() -> str:
 
 
 PROOFS: list[Proof] = [
-    Proof("P00", [], "対照: 足場だけ（違反なし）。合成ルートが時計・乱数・CommandLine・print を使い、Terminal が withUnsafe を使い、Probe がホスト名を読む",
+    Proof("P00", [], "対照: 作業木そのまま（違反なし）。合成ルートが時計・乱数・CommandLine を使い、Terminal が withUnsafe と ioctl を使い、Probe が /proc を読む",
           nothing, r"make check: 緑", expect_exit_zero=True),
-    Proof("P00b", [], "対照: 足場を置かない作業木そのまま", nothing, r"make check: 緑", scaffold=False, expect_exit_zero=True),
     Proof("P01", ["ARC-002"], "Core が宣言していない Engine を import する",
           core_file("Probe.swift", "import NeNePulseEngine\n\n/// 証明用。\nenum Probe {}\n"), r"no such module 'NeNePulseEngine'"),
     Proof("P02", ["ARC-002", "CNF-010", "QLT-006"], "Terminal が正本に無い Core への依存を宣言する（循環は作らない）",
-          lambda r: write(r, "Package.swift", package_swift({"NeNePulseTerminal":
-              f'.target(name: "NeNePulseTerminal", dependencies: ["NeNePulseRender", "NeNePulseCore"], {SETTINGS})'})),
+          lambda r: edit(r, "Package.swift", 'name: "NeNePulseTerminal",\n            dependencies: ["NeNePulseRender"],',
+                         'name: "NeNePulseTerminal",\n            dependencies: ["NeNePulseRender", "NeNePulseCore"],'),
           r"^CNF-010 Package\.swift"),
     Proof("P03", ["ARC-003", "CNF-011", "SWF-014", "QLT-006"], "Core が Foundation を import する",
           core_file("Probe.swift", "import Foundation\n\n/// 証明用。\nenum Probe {}\n"), r"^CNF-011 Sources/NeNePulseCore/Probe\.swift"),
     Proof("P04", ["ARC-007", "CNF-012"], "Engine が using: の無い Int.random を呼ぶ",
-          lambda r: edit(r, "Sources/NeNePulseEngine/Pick.swift", "Int.random(in: 0..<count, using: &generator)",
-                         "Int.random(in: 0..<count)"),
-          r"^CNF-012 Sources/NeNePulseEngine/Pick\.swift"),
+          lambda r: edit(r, "Sources/NeNePulseEngine/Rain.swift", "Int.random(in: 0..<40, using: &random)", "Int.random(in: 0..<40)"),
+          r"^CNF-012 Sources/NeNePulseEngine/Rain\.swift"),
     Proof("P05", ["ARC-007", "CNF-012"], "Core のテストが CommandLine.arguments を読む（テストにも禁止がかかる）",
           lambda r: write(r, "Tests/NeNePulseCoreTests/ProbeTests.swift",
                           "/// 証明用。\nenum ProbeTests {\n    static let count = CommandLine.arguments.count\n}\n"),
@@ -272,10 +162,10 @@ PROOFS: list[Proof] = [
           core_file("Side.swift", SWITCH.replace("BODY", "case let other:\n        return other == .none ? 0 : 2")),
           r"^CNF-013 Sources/NeNePulseCore/Side\.swift"),
     Proof("P09", ["SWF-003", "CNF-016"], "公開の格納 var を置く",
-          lambda r: edit(r, "Sources/NeNePulseRender/Cell.swift", "public let glyph", "public var glyph"),
+          lambda r: edit(r, "Sources/NeNePulseRender/Cell.swift", "public let character", "public var character"),
           r"^CNF-016 Sources/NeNePulseRender/Cell\.swift"),
     Proof("P10", ["SWF-004"], "強制アンラップを書く",
-          lambda r: edit(r, "Sources/nene-pulse/main.swift", "square?.index ?? -1", "square!.index"),
+          lambda r: edit(r, "Sources/nene-pulse/main.swift", "seed: options.seed ?? systemRandom.next())", "seed: options.seed!)"),
           r"\(force_unwrapping\)"),
     Proof("P11", ["SWF-005", "CNF-019"], "製品コードに throws を書く",
           core_file("Probe.swift", "/// 証明用。\nenum Probe {\n    /// 証明用。\n    static func load() throws -> Int { 1 }\n}\n"),
@@ -287,7 +177,7 @@ PROOFS: list[Proof] = [
           core_file("Probe.swift", "/// 証明用。\nenum Probe {\n    /// 証明用。\n    static func triple() -> (Int, Int, Int) { (1, 2, 3) }\n}\n"),
           r"\(large_tuple\)"),
     Proof("P14", ["SWF-009", "CNF-014"], "Core で unsafeBitCast を使う",
-          core_file("Probe.swift", "/// 証明用。\nenum Probe {\n    static let square = unsafeBitCast(99, to: Square.self)\n}\n"),
+          core_file("Probe.swift", "/// 証明用。\nenum Probe {\n    static let source = unsafeBitCast(UInt8(0), to: ProcSource.self)\n}\n"),
           r"^CNF-014 Sources/NeNePulseCore/Probe\.swift"),
     Proof("P15", ["SWF-010", "CNF-001"], "型を BoardHelper と名付ける",
           core_file("BoardHelper.swift", "/// 証明用。\nenum BoardHelper {}\n"), r"^CNF-001 Sources/NeNePulseCore/BoardHelper\.swift"),
@@ -302,8 +192,9 @@ PROOFS: list[Proof] = [
                     + "        return -1\n    }\n}\n"),
           r"\(cyclomatic_complexity\)"),
     Proof("P19", ["SWF-015", "CNF-003"], "waiver 無しの swiftlint:disable:next で強制アンラップを抑制する",
-          lambda r: edit(r, "Sources/nene-pulse/main.swift", "print(square?.index ?? -1,",
-                         "// " + "swift" + "lint:disable:next force_unwrapping\nprint(square!.index,"),
+          lambda r: edit(r, "Sources/nene-pulse/main.swift",
+                         "var session = Session(options: options, seed: options.seed ?? systemRandom.next())",
+                         "// " + "swift" + "lint:disable:next force_unwrapping\nvar session = Session(options: options, seed: options.seed!)"),
           r"^CNF-003 Sources/nene-pulse/main\.swift"),
     Proof("P20", ["SWF-015", "CNF-003"], "@diagnose で非推奨の警告を消す",
           core_file("Probe.swift", "/// 証明用。\nenum Probe {\n    @available(*, deprecated)\n    static func old() -> Int { 1 }\n\n"
@@ -320,8 +211,8 @@ PROOFS: list[Proof] = [
           lambda r: write(r, "Tests/NeNePulseCoreTests/ProbeTests.swift", "import XCTest\n\n/// 証明用。\nenum ProbeTests {}\n"),
           r"^CNF-011 Tests/NeNePulseCoreTests/ProbeTests\.swift"),
     Proof("P23", ["QLT-002", "CNF-009"], "target の警告設定を treatAllWarnings(as: .warning) に緩める（警告の出るコードは置かない。設定そのものを拒むこと）",
-          lambda r: write(r, "Package.swift", package_swift({"NeNePulseCore":
-              '.target(name: "NeNePulseCore", swiftSettings: [.treatAllWarnings(as: .warning), .enableUpcomingFeature("ExistentialAny")])'})),
+          lambda r: edit(r, "Package.swift", 'name: "NeNePulseCore",\n            swiftSettings: [.treatAllWarnings(as: .error)',
+                         'name: "NeNePulseCore",\n            swiftSettings: [.treatAllWarnings(as: .warning)'),
           r"^CNF-009 Package\.swift"),
     Proof("P24", ["QLT-002"], "未使用のローカル定数を置く（警告がエラーになること）",
           core_file("Probe.swift", "/// 証明用。\nenum Probe {\n    /// 証明用。\n    static func run() -> Int {\n        let unused = 1\n        return 2\n    }\n}\n"),
@@ -333,7 +224,7 @@ PROOFS: list[Proof] = [
                      write(r, "Sources/NeNePulseCore/Hidden.swift", "let x = 1\n")),
           r"^CNF-005 \.gitignore"),
     Proof("P27", ["QLT-004"], "インデントを 2 桁にする", lambda r: edit(r, "Sources/NeNePulseRender/Cell.swift",
-          "    public let glyph", "  public let glyph"), r"\[Indentation\]"),
+          "    public let character", "  public let character"), r"\[Indentation\]"),
     Proof("P28", ["QLT-004", "CNF-007"], "Core のディレクトリに入れ子の .swiftlint.yml を置く",
           lambda r: write(r, "Sources/NeNePulseCore/.swiftlint.yml", "only_rules:\n  - force_cast # SWF-004\n"),
           r"^CNF-007 Sources/NeNePulseCore/\.swiftlint\.yml"),
@@ -352,8 +243,8 @@ PROOFS: list[Proof] = [
           lambda r: replace_line(r, "docs/quality/gate-proofs.md", r"^\| CNF-015 \|.*$", "| CNF-015 |  |  |  |"),
           r"^CNF-006 docs/quality/gate-proofs\.md:1: active の CNF-015 の証明行に実測が書かれていない"),
     Proof("P32", ["CNF-008"], "Issue 番号の無い作業メモ（" + "TO" + "DO）を書く",
-          lambda r: edit(r, "Sources/NeNePulseCore/Square.swift", "/// 盤面の列の番号。", "// " + "TO" + "DO あとで直す\n/// 盤面の列の番号。"),
-          r"^CNF-008 Sources/NeNePulseCore/Square\.swift"),
+          lambda r: edit(r, "Sources/NeNePulseCore/CpuTimes.swift", "/// CPU の累積時間", "// " + "TO" + "DO あとで直す\n/// CPU の累積時間"),
+          r"^CNF-008 Sources/NeNePulseCore/CpuTimes\.swift"),
     Proof("P33", ["QLT-011", "CNF-009"], "許可リストに無い外部パッケージを manifest に書く（解決に行かせないため狭い検査で）",
           lambda r: edit(r, "Package.swift", "    targets: [",
                          '    dependencies: [.package(url: "https://github.com/example/game-engine.git", exact: "1.0.0")],\n    targets: ['),
@@ -389,9 +280,13 @@ PROOFS: list[Proof] = [
           expect_all=[rf"\({rule}\)" for rule in LINT_RULES]),
     Proof("P47", ["QLT-002"], "ソースの無いテスト target を manifest に足す（SwiftPM 自身が警告を出し、コンパイラの警告エラーの外にある）",
           lambda r: (edit(r, "Package.swift", "    targets: [",
-                          f'    targets: [\n        .testTarget(name: "NeNePulseRenderTests", dependencies: ["NeNePulseCore", "NeNePulseEngine", "NeNePulseRender"], {SETTINGS}),'),
-                     (r / "Tests/NeNePulseRenderTests").mkdir(parents=True)),
+                          f'    targets: [\n        .testTarget(name: "NeNePulseSpareTests", dependencies: ["NeNePulseCore"], {SETTINGS}),'),
+                     (r / "Tests/NeNePulseSpareTests").mkdir(parents=True)),
           r"swift-strict: SwiftPM かコンパイラが警告を出した"),
+    Proof("P49", ["QLT-001"], "端末を戻す列からカーソル表示と alternate screen の終了を消す（make smoke が実際に端末の復元を見て落ちること）",
+          lambda r: edit(r, "Sources/NeNePulseTerminal/ConsoleState.swift",
+                         'Array("\\u{1B}[0m\\u{1B}[?7h\\u{1B}[?25h\\u{1B}[?1049l".utf8)', 'Array("\\u{1B}[0m".utf8)'),
+          r"smoke: NG  q: 最後に端末を戻す"),
     Proof("P48", ["QLT-001"], "履歴のテストの期待する件数を 1 つ変える（make check の中で swift test が実際に回って落ちること）",
           lambda r: edit(r, "Tests/NeNePulseCoreTests/RingBufferTests.swift", "#expect(buffer.count == 240)\n", "#expect(buffer.count == 241)\n"),
           r"✘ Test holdsExactlyItsCapacity"),
@@ -409,15 +304,15 @@ PROOFS: list[Proof] = [
           core_file("Pair.swift", "/// 証明用。\nenum Pair {\n    case one\n    case two\n\n    /// 証明用。\n    static func both(_ a: Pair, _ b: Pair) -> Int {\n"
                     "        switch (a, b) {\n        case (.one, .one):\n            return 1\n        case (_, _):\n            return 0\n        }\n    }\n}\n"),
           r"^CNF-013 Sources/NeNePulseCore/Pair\.swift"),
-    Proof("P58", ["SWF-007", "CNF-021"], "別ファイルの extension に init を足し、private init を経ずに Square を作る（M4-f）",
-          core_file("Square+Bypass.swift", "extension Square {\n    /// 証明用。\n    init(bypass: Int) {\n        index = bypass\n    }\n}\n"),
-          r"^CNF-021 Sources/NeNePulseCore/Square\+Bypass\.swift"),
+    Proof("P58", ["SWF-007", "CNF-021"], "別ファイルの extension に init を足し、private init を経ずに Permille を作る（M4-f）",
+          core_file("Permille+Bypass.swift", "extension Permille {\n    /// 証明用。\n    init(bypass: Int) {\n        value = bypass\n    }\n}\n"),
+          r"^CNF-021 Sources/NeNePulseCore/Permille\+Bypass\.swift"),
     Proof("P59", ["SWF-013", "CNF-022"], "Core に async の関数を書く",
           core_file("Probe.swift", "/// 証明用。\nenum Probe {\n    /// 証明用。\n    static func wait() async -> Int { 1 }\n}\n"),
           r"^CNF-022 Sources/NeNePulseCore/Probe\.swift"),
     Proof("P60", ["SWF-009", "SWF-015", "CNF-014"], "Terminal で @preconcurrency import を書く（並行性の error を戻らない warning に下げる・M7-i）",
-          lambda r: edit(r, "Sources/NeNePulseTerminal/Screen.swift", "import Glibc\n", "@preconcurrency import Glibc\n"),
-          r"^CNF-014 Sources/NeNePulseTerminal/Screen\.swift", command=["make", "conformance"]),
+          lambda r: edit(r, "Sources/NeNePulseTerminal/Console.swift", "import Glibc\n", "@preconcurrency import Glibc\n"),
+          r"^CNF-014 Sources/NeNePulseTerminal/Console\.swift", command=["make", "conformance"]),
     Proof("P61", ["QLT-003", "QLT-004", "CNF-005"], ".swift-format の rules で規則を 1 つ切る（リポジトリ全体の抑制になる・M8-j）",
           lambda r: write(r, ".swift-format", '{\n  "version": 1,\n  "indentation": {\n    "spaces": 4\n  },\n  "lineLength": 120,\n'
                           '  "rules": {\n    "AlwaysUseLowerCamelCase": false\n  }\n}\n'),
@@ -426,23 +321,22 @@ PROOFS: list[Proof] = [
           lambda r: edit(r, "README.md", "# NeNe Pulse\n", "# NeNe Pulse\n\nA love letter to The " + "Mat" + "rix.\n"),
           r"^CNF-023 README\.md"),
     Proof("P63", ["ARC-002", "CNF-011", "QLT-006"], "Terminal が宣言していない推移的な依存の Core を import する（SwiftPM は拒まない・M6-e）",
-          lambda r: edit(r, "Sources/NeNePulseTerminal/Screen.swift", "import Glibc\n", "import Glibc\nimport NeNePulseCore\n"),
-          r"^CNF-011 Sources/NeNePulseTerminal/Screen\.swift"),
+          lambda r: edit(r, "Sources/NeNePulseTerminal/Console.swift", "import Glibc\n", "import Glibc\nimport NeNePulseCore\n"),
+          r"^CNF-011 Sources/NeNePulseTerminal/Console\.swift"),
     Proof("P64", ["ARC-003", "ARC-007", "CNF-011", "SWF-014"], "Core が FoundationEssentials を import する（Foundation とは別の名前で Date が読める・M5-j）",
           core_file("Probe.swift", "import FoundationEssentials\n\n/// 証明用。\nenum Probe {}\n"), r"^CNF-011 Sources/NeNePulseCore/Probe\.swift"),
     Proof("P65", ["QLT-007"], "規約検査の CNF-013 の選択肢ごとの判定を壊す（検査器の単体テストが落ちること）",
           lambda r: edit(r, "eng/conformance.py", "            if items and any(irrefutable(item) for item in items):",
                          "            if items and False:"),
           r"FAILED \(failures="),
-    Proof("P67", ["ARC-007", "CNF-012"], "Probe が時計を読む（外の状態を読む区画でも、時計は合成ルートだけ・ADR 0004）",
-          lambda r: edit(r, "Sources/NeNePulseProbe/HostName.swift", "        let status = gethostname(&buffer, 79)\n",
-                         "        let status = gethostname(&buffer, 79)\n        _ = ContinuousClock.now\n"),
-          r"^CNF-012 Sources/NeNePulseProbe/HostName\.swift"),
+    Proof("P67", ["ARC-007", "CNF-012"], "Probe（/proc を読む区画）が時計を読む（外の状態を読める区画でも、時計は合成ルートだけ）",
+          lambda r: edit(r, "Sources/NeNePulseProbe/ProcReader.swift", "        var name = utsname()\n",
+                         "        let started = ContinuousClock.now\n        _ = started\n        var name = utsname()\n"),
+          r"^CNF-012 Sources/NeNePulseProbe/ProcReader\.swift"),
     Proof("P42", ["GIT-003"], "形の合わないコミットをフック付きで作ろうとする（フックが拒む）",
           lambda r: subprocess.run(["git", "-C", str(r), "config", "core.hooksPath", ".githooks"], check=True),
           r"GIT-003 件名は",
-          command=["git", "-c", "user.name=proof", "-c", "user.email=proof@example.invalid", "commit", "--allow-empty", "-m", "update stuff"],
-          scaffold=False),
+          command=["git", "-c", "user.name=proof", "-c", "user.email=proof@example.invalid", "commit", "--allow-empty", "-m", "update stuff"]),
 ]
 
 
@@ -533,24 +427,13 @@ def fill_pending(root: Path) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def scaffold(root: Path) -> None:
-    write(root, "Package.swift", package_swift())
-    for rel, text in SOURCES.items():
-        write(root, rel, text)
-
 
 def run_proof(proof: Proof) -> dict:
     with tempfile.TemporaryDirectory(prefix=f"pulse-proof-{proof.id}-") as tmp:
         root = Path(tmp) / "repo"
         copy_tree(root)
         fill_pending(root)
-        if proof.scaffold:
-            scaffold(root)
         proof.mutate(root)
-        if proof.scaffold:
-            # 生成した manifest の行の長さは証明の対象ではないので、Package.swift だけ整形してから回す
-            subprocess.run(["swift-format", "format", "-i", "--configuration", ".swift-format", "Package.swift"],
-                           cwd=root, capture_output=True)
         p = subprocess.run(proof.command, cwd=root, capture_output=True, text=True, timeout=1800,
                            env=dict(os.environ, NO_COLOR="1"))
         output = (p.stdout + p.stderr).replace(str(root) + "/", "")
