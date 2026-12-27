@@ -8,8 +8,8 @@ Part of the NeNe series of small Swift terminal programs, alongside [NeNe Bolt](
 [NeNe Swarm](https://github.com/hideyukiMORI/nene-swarm) and [NeNe Gambit](https://github.com/hideyukiMORI/nene-gambit).
 
 🚧 **Nothing runs yet.** A working prototype exists outside this repository; it is being rewritten target by target to fit the rules.
-So far the `/proc` parsers (CPU, memory, network, processes, load average, uptime, temperature) and the fixed-size history are in, with their tests.
-The rate calculations, the screen and the executable come next.
+So far the `/proc` parsers, the rate calculations (CPU usage, transfer speed, top processes), the screen states, the key bindings
+and the digital rain are in, with their tests. The screen and the executable come next.
 
 ## Development
 

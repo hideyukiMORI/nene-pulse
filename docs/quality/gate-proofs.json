@@ -1,6 +1,6 @@
 {
   "measured_on": "2026-12-27",
-  "head": "d7cb74e",
+  "head": "5292ae3",
   "note": "verdict=pass は「意図した規則で落ちた」（対照は exit 0）。作業木の未コミットの変更も複製に含む。",
   "results": [
     {
@@ -16,12 +16,12 @@
       ],
       "missing": [],
       "tail": [
-        "✔ Test run with 32 tests in 7 suites passed after 0.002 seconds.",
+        "✔ Test run with 37 tests in 8 suites passed after 0.004 seconds.",
         "python3 eng/validate-commit-message.py --range \"origin/main..HEAD\"",
         "commits: 0 件・違反 0 件",
         "make check: 緑",
         "----------------------------------------------------------------------",
-        "Ran 106 tests in 0.285s",
+        "Ran 106 tests in 0.275s",
         "",
         "OK"
       ]
@@ -39,7 +39,7 @@
       ],
       "missing": [],
       "tail": [
-        "✔ Test run with 32 tests in 7 suites passed after 0.004 seconds.",
+        "✔ Test run with 37 tests in 8 suites passed after 0.005 seconds.",
         "python3 eng/validate-commit-message.py --range \"origin/main..HEAD\"",
         "commits: 0 件・違反 0 件",
         "make check: 緑",
@@ -65,12 +65,12 @@
       ],
       "missing": [],
       "tail": [
-        "1 | import NeNePulseEngine",
         "  |        `- error: no such module 'NeNePulseEngine'",
         "2 | ",
         "3 | /// 証明用。",
         "Failed frontend command:",
-        "/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types Sources/NeNePulseCore/CpuReading.swift Sources/NeNePulseCore/CpuTimes.swift Sources/NeNePulseCore/DecimalText.swift Sources/NeNePulseCore/InterfaceReading.swift Sources/NeNePulseCore/LoadAverage.swift Sources/NeNePulseCore/MemoryReading.swift Sources/NeNePulseCore/ParseOutcome.swift Sources/NeNePulseCore/ParseRejection.swift Sources/NeNePulseCore/Permille.swift Sources/NeNePulseCore/Probe.swift Sources/NeNePulseCore/ProcessReading.swift Sources/NeNePulseCore/RingBuffer.swift Sources/NeNePulseCore/Square.swift Sources/NeNePulseCore/Temperature.swift Sources/NeNePulseCore/Uptime.swift -target x86_64-unknown-linux-gnu -disable-objc-interop -I .build/out/Products/Debug-linux-x86_64 -module-cache-path .build/out/ModuleCache.noindex -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\\=dwarf -dwarf-version\\=4 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins/testing\\#/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file .build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /tmp/pulse-proof-P01-fdf_e9hh -enable-anonymous-context-mangled-names -file-compilation-dir /tmp/pulse-proof-P01-fdf_e9hh -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I.build/out/Products/Debug-linux-x86_64/include -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources-normal/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -no-auto-bridging-header-chaining -module-name NeNePulseCore -package-name repo -const-gather-protocols-file .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore_const_extract_protocols.json -in-process-plugin-server-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/local/lib/swift/host/plugins -emit-module-doc-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Modules/NeNePulseCore.swiftdoc -emit-module-source-info-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Modules/NeNePulseCore.swiftsourceinfo -emit-objc-header-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore-Swift.h -serialize-diagnostics-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore-primary-emit-module.dia -emit-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore-primary-emit-module.d -parse-as-library -o .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Modules/NeNePulseCore.swiftmodule",
+        "/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types Sources/NeNePulseCore/CpuReading.swift Sources/NeNePulseCore/CpuTimes.swift Sources/NeNePulseCore/DecimalText.swift Sources/NeNePulseCore/HostFacts.swift Sources/NeNePulseCore/HostTexts.swift Sources/NeNePulseCore/InterfaceReading.swift Sources/NeNePulseCore/LoadAverage.swift Sources/NeNePulseCore/MemoryReading.swift Sources/NeNePulseCore/ParseOutcome.swift Sources/NeNePulseCore/ParseRejection.swift Sources/NeNePulseCore/Permille.swift Sources/NeNePulseCore/Probe.swift Sources/NeNePulseCore/ProcSource.swift Sources/NeNePulseCore/ProcTexts.swift Sources/NeNePulseCore/ProcessReading.swift Sources/NeNePulseCore/ReadingOutcome.swift Sources/NeNePulseCore/RingBuffer.swift Sources/NeNePulseCore/Square.swift Sources/NeNePulseCore/SystemReading.swift Sources/NeNePulseCore/SystemTexts.swift Sources/NeNePulseCore/Temperature.swift Sources/NeNePulseCore/Uptime.swift -target x86_64-unknown-linux-gnu -disable-objc-interop -I .build/out/Products/Debug-linux-x86_64 -module-cache-path .build/out/ModuleCache.noindex -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\\=dwarf -dwarf-version\\=4 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins/testing\\#/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file .build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /tmp/pulse-proof-P01-fhijptue -enable-anonymous-context-mangled-names -file-compilation-dir /tmp/pulse-proof-P01-fhijptue -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I.build/out/Products/Debug-linux-x86_64/include -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources-normal/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -no-auto-bridging-header-chaining -module-name NeNePulseCore -package-name repo -const-gather-protocols-file .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore_const_extract_protocols.json -in-process-plugin-server-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/local/lib/swift/host/plugins -emit-module-doc-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Modules/NeNePulseCore.swiftdoc -emit-module-source-info-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Modules/NeNePulseCore.swiftsourceinfo -emit-objc-header-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore-Swift.h -serialize-diagnostics-path .build/out/Intermedia[67 / 106] NeNePulseCore",
+        "tes.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore-primary-emit-module.dia -emit-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore-primary-emit-module.d -parse-as-library -o .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Modules/NeNePulseCore.swiftmodule",
         "error: Build failed",
         "make: *** [Makefile:19: build] Error 1"
       ]
@@ -92,8 +92,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.02 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.09 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -120,8 +120,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (5.16 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (5.08 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -146,8 +146,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.06 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.17 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -172,8 +172,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (3.72 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.17 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -203,7 +203,7 @@
         "11 |     case .white:",
         "12 |         return 1",
         "Failed frontend command:",
-        "/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-frontend -frontend -c Sources/NeNePulseCore/CpuReading.swift Sources/NeNePulseCore/CpuTimes.swift Sources/NeNePulseCore/DecimalText.swift Sources/NeNePulseCore/InterfaceReading.swift Sources/NeNePulseCore/LoadAverage.swift Sources/NeNePulseCore/MemoryReading.swift Sources/NeNePulseCore/ParseOutcome.swift Sources/NeNePulseCore/ParseRejection.swift Sources/NeNePulseCore/Permille.swift Sources/NeNePulseCore/ProcessReading.swift Sources/NeNePulseCore/RingBuffer.swift -primary-file Sources/NeNePulseCore/Side.swift Sources/NeNePulseCore/Square.swift Sources/NeNePulseCore/Temperature.swift Sources/NeNePulseCore/Uptime.swift -emit-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.d -emit-const-values-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.swiftconstvalues -emit-reference-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.swiftdeps -serialize-diagnostics-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.dia -target x86_64-unknown-linux-gnu -disable-objc-interop -I .build/out/Products/Debug-linux-x86_64 -module-cache-path .build/out/ModuleCache.noindex -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\\=dwarf -dwarf-version\\=4 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins/testing\\#/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file .build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /tmp/pulse-proof-P06-eyx9vfr8 -enable-anonymous-context-mangled-names -file-compilation-dir /tmp/pulse-proof-P06-eyx9vfr8 -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I.build/out/Products/Debug-linux-x86_64/include -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources-normal/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -no-auto-bridging-header-chaining -module-name NeNePulseCore -package-name repo -const-gather-protocols-file .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore_const_extract_protocols.json -in-process-plugin-server-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/local/lib/swift/host/plugins -parse-as-library -o .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.o -index-unit-output-path /NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.o -index-store-path .build/out -index-system-modules",
+        "/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-frontend -frontend -c Sources/NeNePulseCore/CpuReading.swift Sources/NeNePulseCore/CpuTimes.swift Sources/NeNePulseCore/DecimalText.swift Sources/NeNePulseCore/HostFacts.swift Sources/NeNePulseCore/HostTexts.swift Sources/NeNePulseCore/InterfaceReading.swift Sources/NeNePulseCore/LoadAverage.swift Sources/NeNePulseCore/MemoryReading.swift Sources/NeNePulseCore/ParseOutcome.swift Sources/NeNePulseCore/ParseRejection.swift Sources/NeNePulseCore/Permille.swift Sources/NeNePulseCore/ProcSource.swift Sources/NeNePulseCore/ProcTexts.swift Sources/NeNePulseCore/ProcessReading.swift Sources/NeNePulseCore/ReadingOutcome.swift Sources/NeNePulseCore/RingBuffer.swift -primary-file Sources/NeNePulseCore/Side.swift Sources/NeNePulseCore/Square.swift Sources/NeNePulseCore/SystemReading.swift Sources/NeNePulseCore/SystemTexts.swift Sources/NeNePulseCore/Temperature.swift Sources/NeNePulseCore/Uptime.swift -emit-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.d -emit-const-values-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.swiftconstvalues -emit-reference-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.swiftdeps -serialize-diagnostics-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.dia -target x86_64-unknown-linux-gnu -disable-objc-interop -I .build/out/Products/Debug-linux-x86_64 -module-cache-path .build/out/ModuleCache.noindex -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\\=dwarf -dwarf-version\\=4 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins/testing\\#/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file .build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /tmp/pulse-proof-P06-t36jkpqd -enable-anonymous-context-mangled-names -file-compilation-dir /tmp/pulse-proof-P06-t36jkpqd -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I.build/out/Products/Debug-linux-x86_64/include -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources-normal/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -no-auto-bridging-header-chaining -module-name NeNePulseCore -package-name repo -const-gather-protocols-file .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore_const_extract_protocols.json -in-process-plugin-server-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/local/lib/swift/host/plugins -parse-as-library -o .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.o -index-unit-output-path /NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Side.o -index-store-path .build/out -index-system-modules",
         "error: Build failed",
         "make: *** [Makefile:19: build] Error 1"
       ]
@@ -224,8 +224,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (3.98 secs)",
+        "[144 / 145] NeNePulseTerminal",
+        "Build complete! (4.38 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -249,8 +249,8 @@
       ],
       "missing": [],
       "tail": [
-        "[119 / 122] NeNePulseProbe",
-        "Build complete! (4.10 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.04 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -275,8 +275,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (3.97 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.08 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -300,10 +300,10 @@
       ],
       "missing": [],
       "tail": [
-        "[109 / 118] nene-pulse-product",
-        "[114 / 119] NeNePulseProbe",
-        "[118 / 121] NeNePulseTerminal",
-        "Build complete! (4.04 secs)",
+        "[129 / 141] nene-pulse-product",
+        "[138 / 143] NeNePulseProbe",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.07 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "Sources/nene-pulse/main.swift:11:13: error: Force Unwrapping Violation: Force unwrapping should be avoided (force_unwrapping)",
@@ -326,8 +326,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (3.90 secs)",
+        "[142 / 145] NeNePulseProbe",
+        "Build complete! (4.02 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -352,8 +352,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.34 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.08 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -377,10 +377,10 @@
       ],
       "missing": [],
       "tail": [
-        "[110 / 119] NeNePulseCore",
-        "[115 / 120] NeNePulseProbe",
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.68 secs)",
+        "[138 / 143] nene-pulse-product",
+        "[138 / 143] NeNePulseProbe",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.29 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "Sources/NeNePulseCore/Probe.swift:4:29: error: Large Tuple Violation: Tuples should have at most 2 members (large_tuple)",
@@ -403,8 +403,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.41 secs)",
+        "[145 / 145]",
+        "Build complete! (4.58 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -429,8 +429,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.61 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.15 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -455,8 +455,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.03 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.31 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -480,10 +480,10 @@
       ],
       "missing": [],
       "tail": [
-        "[110 / 119] NeNePulseCore",
-        "[115 / 120] NeNePulseTerminal",
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.34 secs)",
+        "[138 / 143] NeNePulseTerminal",
+        "[141 / 144] NeNePulseProbe",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.74 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "Sources/NeNePulseCore/Probe.swift:4:12: error: Function Parameter Count Violation: Function should have 4 parameters or less: it currently has 5 (function_parameter_count)",
@@ -505,10 +505,10 @@
       ],
       "missing": [],
       "tail": [
-        "[111 / 119] NeNePulseEngine",
-        "[115 / 120] NeNePulseProbe",
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.29 secs)",
+        "[136 / 143] NeNePulseTerminal",
+        "[138 / 143] NeNePulseProbe",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.54 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "Sources/NeNePulseCore/Probe.swift:4:5: error: Cyclomatic Complexity Violation: Function should have complexity 10 or less; currently complexity is 11 (cyclomatic_complexity)",
@@ -531,8 +531,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.50 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.75 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -558,7 +558,7 @@
       ],
       "missing": [],
       "tail": [
-        "Build complete! (4.28 secs)",
+        "Build complete! (4.58 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -584,8 +584,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.34 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.52 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -610,8 +610,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.43 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.75 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -669,7 +669,7 @@
         "",
         "[#NoUsage]: <https://docs.swift.org/compiler/documentation/diagnostics/no-usage>",
         "Failed frontend command:",
-        "/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-frontend -frontend -c Sources/NeNePulseCore/CpuReading.swift Sources/NeNePulseCore/CpuTimes.swift Sources/NeNePulseCore/DecimalText.swift Sources/NeNePulseCore/InterfaceReading.swift Sources/NeNePulseCore/LoadAverage.swift Sources/NeNePulseCore/MemoryReading.swift Sources/NeNePulseCore/ParseOutcome.swift Sources/NeNePulseCore/ParseRejection.swift Sources/NeNePulseCore/Permille.swift -primary-file Sources/NeNePulseCore/Probe.swift Sources/NeNePulseCore/ProcessReading.swift Sources/NeNePulseCore/RingBuffer.swift Sources/NeNePulseCore/Square.swift Sources/NeNePulseCore/Temperature.swift Sources/NeNePulseCore/Uptime.swift -emit-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.d -emit-const-values-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.swiftconstvalues -emit-reference-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.swiftdeps -serialize-diagnostics-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.dia -target x86_64-unknown-linux-gnu -disable-objc-interop -I .build/out/Products/Debug-linux-x86_64 -module-cache-path .build/out/ModuleCache.noindex -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\\=dwarf -dwarf-version\\=4 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins/testing\\#/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file .build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /tmp/pulse-proof-P24-ss9l43ub -enable-anonymous-context-mangled-names -file-compilation-dir /tmp/pulse-proof-P24-ss9l43ub -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I.build/out/Products/Debug-linux-x86_64/include -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources-normal/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -no-auto-bridging-header-chaining -module-name NeNePulseCore -package-name repo -const-gather-protocols-file .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore_const_extract_protocols.json -in-process-plugin-server-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/local/lib/swift/host/plugins -parse-as-library -o .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.o -index-unit-output-path /NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.o -index-store-path .build/out -index-system-modules",
+        "/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-frontend -frontend -c Sources/NeNePulseCore/CpuReading.swift Sources/NeNePulseCore/CpuTimes.swift Sources/NeNePulseCore/DecimalText.swift Sources/NeNePulseCore/HostFacts.swift Sources/NeNePulseCore/HostTexts.swift Sources/NeNePulseCore/InterfaceReading.swift Sources/NeNePulseCore/LoadAverage.swift Sources/NeNePulseCore/MemoryReading.swift Sources/NeNePulseCore/ParseOutcome.swift Sources/NeNePulseCore/ParseRejection.swift Sources/NeNePulseCore/Permille.swift -primary-file Sources/NeNePulseCore/Probe.swift Sources/NeNePulseCore/ProcSource.swift Sources/NeNePulseCore/ProcTexts.swift Sources/NeNePulseCore/ProcessReading.swift Sources/NeNePulseCore/ReadingOutcome.swift Sources/NeNePulseCore/RingBuffer.swift Sources/NeNePulseCore/Square.swift Sources/NeNePulseCore/SystemReading.swift Sources/NeNePulseCore/SystemTexts.swift Sources/NeNePulseCore/Temperature.swift Sources/NeNePulseCore/Uptime.swift -emit-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.d -emit-const-values-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.swiftconstvalues -emit-reference-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.swiftdeps -serialize-diagnostics-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.dia -target x86_64-unknown-linux-gnu -disable-objc-interop -I .build/out/Products/Debug-linux-x86_64 -module-cache-path .build/out/ModuleCache.noindex -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\\=dwarf -dwarf-version\\=4 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins/testing\\#/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file .build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /tmp/pulse-proof-P24-_9vxuwlw -enable-anonymous-context-mangled-names -file-compilation-dir /tmp/pulse-proof-P24-_9vxuwlw -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I.build/out/Products/Debug-linux-x86_64/include -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources-normal/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -no-auto-bridging-header-chaining -module-name NeNePulseCore -package-name repo -const-gather-protocols-file .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore_const_extract_protocols.json -in-process-plugin-server-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/local/lib/swift/host/plugins -parse-as-library -o .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.o -index-unit-output-path /NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.o -index-store-path .build/out -index-system-modules",
         "error: Build failed",
         "make: *** [Makefile:19: build] Error 1"
       ]
@@ -690,8 +690,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.33 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.63 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -716,8 +716,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.40 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (5.09 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -741,11 +741,11 @@
       ],
       "missing": [],
       "tail": [
-        "[109 / 118] nene-pulse-product",
-        "[114 / 119] NeNePulseRender",
-        "[114 / 119] NeNePulseProbe",
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.40 secs)",
+        "[135 / 142] nene-pulse-product",
+        "[138 / 143] NeNePulseTerminal",
+        "[141 / 144] NeNePulseProbe",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (5.11 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "Sources/NeNePulseRender/Cell.swift:3:1: error: [Indentation] indent by 2 spaces",
         "make: *** [Makefile:25: format] Error 123"
@@ -767,8 +767,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.72 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.93 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -793,9 +793,9 @@
       ],
       "missing": [],
       "tail": [
-        "[117 / 120] NeNePulseProbe",
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.57 secs)",
+        "[138 / 143] NeNePulseProbe",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.74 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "warning: Skipping enabled rule 'statement_position' because it requires SourceKit and SourceKit access is prohibited.",
@@ -814,16 +814,16 @@
       "expected": "^CNF-006 docs/todo/current\\.md",
       "verdict": "pass",
       "evidence": [
-        "CNF-006 docs/todo/current.md:28: 未定義の規則 ID ARC-099"
+        "CNF-006 docs/todo/current.md:29: 未定義の規則 ID ARC-099"
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.75 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.90 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
-        "CNF-006 docs/todo/current.md:28: 未定義の規則 ID ARC-099",
+        "CNF-006 docs/todo/current.md:29: 未定義の規則 ID ARC-099",
         "conformance: 23 規則・違反 1 件",
         "make: *** [Makefile:31: conformance] Error 1"
       ]
@@ -843,8 +843,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (10.56 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.81 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -868,8 +868,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (13.11 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.68 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -893,8 +893,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.51 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.69 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -936,13 +936,13 @@
       "expected": "(FAILED|did NOT match)",
       "verdict": "pass",
       "evidence": [
-        "/tmp/tmp.TvfQlMANcJ/swiftlint_linux_amd64.zip: FAILED",
+        "/tmp/tmp.T1kFll8ddT/swiftlint_linux_amd64.zip: FAILED",
         "sha256sum: WARNING: 1 computed checksum did NOT match"
       ],
       "missing": [],
       "tail": [
         "eng/install-tools.sh",
-        "/tmp/tmp.TvfQlMANcJ/swiftlint_linux_amd64.zip: FAILED",
+        "/tmp/tmp.T1kFll8ddT/swiftlint_linux_amd64.zip: FAILED",
         "sha256sum: WARNING: 1 computed checksum did NOT match",
         "make: *** [Makefile:16: tools] Error 1"
       ]
@@ -964,8 +964,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.23 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.77 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -989,8 +989,8 @@
       ],
       "missing": [],
       "tail": [
-        "[119 / 121] NeNePulseTerminal",
-        "Build complete! (4.44 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.78 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1015,8 +1015,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.18 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.71 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1064,7 +1064,7 @@
         "AssertionError: 'CNF-013' not found in [] : CNF-013 が Sources/Core/Board.swift で発火しない",
         "",
         "----------------------------------------------------------------------",
-        "Ran 106 tests in 0.307s",
+        "Ran 106 tests in 0.337s",
         "",
         "FAILED (failures=1)",
         "make: *** [Makefile:34: conformance-test] Error 1"
@@ -1085,8 +1085,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.18 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.52 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1111,8 +1111,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.07 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.71 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1132,17 +1132,17 @@
       "expected": "GIT-003 [0-9a-f]{7}: 件名は",
       "verdict": "pass",
       "evidence": [
-        "GIT-003 4443a93: 件名は `<type>(<scope>): <日本語の説明> (#<issue番号>)` の形（type は feat / fix / docs / refactor / test / build / ci / chore）"
+        "GIT-003 1a594ed: 件名は `<type>(<scope>): <日本語の説明> (#<issue番号>)` の形（type は feat / fix / docs / refactor / test / build / ci / chore）"
       ],
       "missing": [],
       "tail": [
         "python3 eng/validate-commit-message.py --range \"origin/main..HEAD\"",
         "commits: 1 件・違反 1 件",
         "----------------------------------------------------------------------",
-        "Ran 106 tests in 0.296s",
+        "Ran 106 tests in 0.305s",
         "",
         "OK",
-        "GIT-003 4443a93: 件名は `<type>(<scope>): <日本語の説明> (#<issue番号>)` の形（type は feat / fix / docs / refactor / test / build / ci / chore）",
+        "GIT-003 1a594ed: 件名は `<type>(<scope>): <日本語の説明> (#<issue番号>)` の形（type は feat / fix / docs / refactor / test / build / ci / chore）",
         "make: *** [Makefile:37: commits] Error 1"
       ]
     },
@@ -1206,12 +1206,12 @@
       ],
       "missing": [],
       "tail": [
-        "[104 / 116] NeNePulseCore",
-        "[109 / 118] NeNePulseCore",
-        "[110 / 119] NeNePulseCore",
-        "[114 / 119] NeNePulseProbe",
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.07 secs)",
+        "[127 / 140] NeNePulseEngine",
+        "[138 / 143]",
+        "[138 / 143] NeNePulseProbe",
+        "[141 / 144] NeNePulseTerminal",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.55 secs)",
         "swift-strict: SwiftPM かコンパイラが警告を出した（QLT-002）",
         "make: *** [Makefile:19: build] Error 1"
       ]
@@ -1228,15 +1228,15 @@
       "verdict": "pass",
       "evidence": [
         "✘ Test holdsExactlyItsCapacity() recorded an issue at RingBufferTests.swift:34:9: Expectation failed: buffer.count == 241",
-        "✘ Test holdsExactlyItsCapacity() failed after 0.002 seconds with 1 issue."
+        "✘ Test holdsExactlyItsCapacity() failed after 0.001 seconds with 1 issue."
       ],
       "missing": [],
       "tail": [
-        "✘ Test run with 32 tests in 7 suites failed after 0.004 seconds with 1 issue.",
+        "✘ Test run with 37 tests in 8 suites failed after 0.004 seconds with 1 issue.",
         "Note: Some test targets reported failures:",
         "  - NeNePulseCoreTests (Swift Testing)",
         "----------------------------------------------------------------------",
-        "Ran 106 tests in 0.288s",
+        "Ran 106 tests in 0.294s",
         "",
         "OK",
         "make: *** [Makefile:22: test] Error 1"
@@ -1263,7 +1263,7 @@
         " 6 |         case \"a\":",
         " 7 |             return 1",
         "Failed frontend command:",
-        "/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-frontend -frontend -c Sources/NeNePulseCore/CpuReading.swift Sources/NeNePulseCore/CpuTimes.swift Sources/NeNePulseCore/DecimalText.swift Sources/NeNePulseCore/InterfaceReading.swift Sources/NeNePulseCore/LoadAverage.swift Sources/NeNePulseCore/MemoryReading.swift Sources/NeNePulseCore/ParseOutcome.swift Sources/NeNePulseCore/ParseRejection.swift Sources/NeNePulseCore/Permille.swift -primary-file Sources/NeNePulseCore/Probe.swift Sources/NeNePulseCore/ProcessReading.swift Sources/NeNePulseCore/RingBuffer.swift Sources/NeNePulseCore/Square.swift Sources/NeNePulseCore/Temperature.swift Sources/NeNePulseCore/Uptime.swift -emit-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.d -emit-const-values-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.swiftconstvalues -emit-reference-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.swiftdeps -serialize-diagnostics-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.dia -target x86_64-unknown-linux-gnu -disable-objc-interop -I .build/out/Products/Debug-linux-x86_64 -module-cache-path .build/out/ModuleCache.noindex -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\\=dwarf -dwarf-version\\=4 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins/testing\\#/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file .build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /tmp/pulse-proof-P50-7jt6e6hb -enable-anonymous-context-mangled-names -file-compilation-dir /tmp/pulse-proof-P50-7jt6e6hb -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I.build/out/Products/Debug-linux-x86_64/include -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources-normal/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -no-auto-bridging-header-chaining -module-name NeNePulseCore -package-name repo -const-gather-protocols-file .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore_const_extract_protocols.json -in-process-plugin-server-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/local/lib/swift/host/plugins -parse-as-library -o .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.o -index-unit-output-path /NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.o -index-store-path .build/out -index-system-modules",
+        "/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-frontend -frontend -c Sources/NeNePulseCore/CpuReading.swift Sources/NeNePulseCore/CpuTimes.swift Sources/NeNePulseCore/DecimalText.swift Sources/NeNePulseCore/HostFacts.swift Sources/NeNePulseCore/HostTexts.swift Sources/NeNePulseCore/InterfaceReading.swift Sources/NeNePulseCore/LoadAverage.swift Sources/NeNePulseCore/MemoryReading.swift Sources/NeNePulseCore/ParseOutcome.swift Sources/NeNePulseCore/ParseRejection.swift Sources/NeNePulseCore/Permille.swift -primary-file Sources/NeNePulseCore/Probe.swift Sources/NeNePulseCore/ProcSource.swift Sources/NeNePulseCore/ProcTexts.swift Sources/NeNePulseCore/ProcessReading.swift Sources/NeNePulseCore/ReadingOutcome.swift Sources/NeNePulseCore/RingBuffer.swift Sources/NeNePulseCore/Square.swift Sources/NeNePulseCore/SystemReading.swift Sources/NeNePulseCore/SystemTexts.swift Sources/NeNePulseCore/Temperature.swift Sources/NeNePulseCore/Uptime.swift -emit-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.d -emit-const-values-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.swiftconstvalues -emit-reference-dependencies-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.swiftdeps -serialize-diagnostics-path .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.dia -target x86_64-unknown-linux-gnu -disable-objc-interop -I .build/out/Products/Debug-linux-x86_64 -module-cache-path .build/out/ModuleCache.noindex -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\\=dwarf -dwarf-version\\=4 -warnings-as-errors -warnings-as-errors -swift-version 6 -Onone -D SWIFT_PACKAGE -D DEBUG -D SWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -D Xcode -serialize-debugging-options -enable-upcoming-feature ExistentialAny -enable-experimental-feature DebugDescriptionMacro -empty-abi-descriptor -external-plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins/testing\\#/root/.local/share/swiftly/toolchains/6.4.1/usr/bin/swift-plugin-server -validate-clang-modules-once -clang-build-session-file .build/out/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /tmp/pulse-proof-P50-a6e6my89 -enable-anonymous-context-mangled-names -file-compilation-dir /tmp/pulse-proof-P50-a6e6my89 -Xcc -fno-omit-frame-pointer -Xcc -D_LIBCPP_HARDENING_MODE\\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -fmodules-prune-interval\\=86400 -Xcc -fmodules-prune-after\\=345600 -Xcc -I.build/out/Products/Debug-linux-x86_64/include -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources-normal/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources/x86_64 -Xcc -I.build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\\=1 -no-auto-bridging-header-chaining -module-name NeNePulseCore -package-name repo -const-gather-protocols-file .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/NeNePulseCore_const_extract_protocols.json -in-process-plugin-server-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/libSwiftInProcPluginServer.so -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/lib/swift/host/plugins -plugin-path /root/.local/share/swiftly/toolchains/6.4.1/usr/local/lib/swift/host/plugins -parse-as-library -o .build/out/Intermediates.noindex/NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.o -index-unit-output-path /NeNePulse.build/Debug-linux-x86_64/NeNePulseCore-t.build/Objects-normal/x86_64/Probe.o -index-store-path .build/out -index-system-modules",
         "error: Build failed",
         "make: *** [Makefile:19: build] Error 1"
       ]
@@ -1284,8 +1284,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (3.98 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.50 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1310,8 +1310,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.02 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.41 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1336,8 +1336,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.36 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.52 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1362,8 +1362,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.68 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.46 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1388,8 +1388,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (4.53 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.21 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1438,8 +1438,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.85 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.34 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1463,8 +1463,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.78 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.47 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1490,8 +1490,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.85 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.05 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1518,8 +1518,8 @@
       ],
       "missing": [],
       "tail": [
-        "[122 / 122] nene-pulse-product",
-        "Build complete! (5.55 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.75 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
@@ -1547,7 +1547,7 @@
         "AssertionError: 'CNF-013' not found in [] : CNF-013 が Sources/Core/Board.swift で発火しない",
         "",
         "----------------------------------------------------------------------",
-        "Ran 106 tests in 0.330s",
+        "Ran 106 tests in 0.279s",
         "",
         "FAILED (failures=8)",
         "make: *** [Makefile:34: conformance-test] Error 1"
@@ -1569,8 +1569,8 @@
       ],
       "missing": [],
       "tail": [
-        "[121 / 121] nene-pulse-product",
-        "Build complete! (4.57 secs)",
+        "[145 / 145] nene-pulse-product",
+        "Build complete! (4.12 secs)",
         "eng/swift-sources.sh | xargs -0 swift-format lint --strict --configuration .swift-format",
         "eng/lint.sh .tools/swiftlint --config .swiftlint.yml",
         "python3 eng/conformance.py",
