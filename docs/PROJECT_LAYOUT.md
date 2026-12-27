@@ -11,7 +11,7 @@
 ## 1. 承認されたモジュール
 
 空の「将来用 target」を作らない。下の一覧は「承認された形」である（ADR 0004）。
-**2026-12-27 時点で `Package.swift` にあるのは `NeNePulseCore`・`NeNePulseEngine` とそのテスト（Issue #3・#5）だけ**。残りの target は最初の具体的な責務が生じた PR で足す。
+2026-12-27 時点で、一覧の target はすべて `Package.swift` にある（Core は Issue #3・Engine は #5・残りは #7）。
 
 ```text
 nene-pulse (executable)
@@ -46,7 +46,7 @@ NeNePulseCore
 NeNePulseCore      -> （無し）
 NeNePulseEngine    -> NeNePulseCore
 NeNePulseRender    -> NeNePulseCore, NeNePulseEngine
-NeNePulseTerminal  -> NeNePulseRender                         ＋ 標準モジュール Glibc
+NeNePulseTerminal  -> NeNePulseRender                         ＋ 標準モジュール Glibc・Synchronization（ADR 0005）
 NeNePulseProbe     -> NeNePulseCore                           ＋ 標準モジュール Glibc
 nene-pulse         -> 上の 5 つすべて（明示的な合成のためだけに） ＋ 標準モジュール Glibc
 ```

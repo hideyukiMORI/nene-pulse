@@ -250,7 +250,8 @@ CNF-006 が「本文に定義があるのにここに行が無い」「本文と
 | `conformance` | NeNe Pulse 固有・API 単位の禁止・アーキテクチャ・文書整合 | `python3 eng/conformance.py` |
 | `conformance-test` | 規約検査の正例・反例 | `python3 -m unittest discover -s eng/tests` |
 | `commits` | コミットの形 | `eng/validate-commit-message.py --range $(BASE)..HEAD` |
-| `test` | 振る舞い | `eng/swift-strict.sh swift test`（Core の解析と履歴、Engine の差分・状態・キー・雨のテスト） |
+| `test` | 振る舞い | `eng/swift-strict.sh swift test`（5 つのテスト target・115 件） |
+| `smoke` | 実行ファイル | `eng/smoke-terminal.py`（疑似端末で描画・キー・終わり方ごとの端末の復元・起動オプションを見る・ADR 0005） |
 | カバレッジ | 中核の検証密度 | **まだ無い**（QLT-009） |
 | 依存 | 再現性 | 外部依存 0。CNF-009 が許可リスト外を拒否 |
 
