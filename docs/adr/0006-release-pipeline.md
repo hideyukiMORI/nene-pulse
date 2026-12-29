@@ -30,7 +30,7 @@ Bolt の ADR 0011 の決定を、名前を合わせて引き継ぐ。移植元�
 ## 強制
 
 - **active**（QLT-014）: 証明 P51（タグの不一致）・P52（静的リンクを外すと Swift のランタイムへの動的依存で落ちる）・P53（余計な同梱物）・P54（`--version` の不一致）
-- `install.sh` と `install.ps1` の 1 行からの導入は、Release を公開してから確かめる（未）
+- `install.sh` と `install.ps1` の 1 行からの導入は、v0.1.0 の公開の後に確かめた（2026-12-29。`install.sh` は別の置き場に入れて照合・`--version`・smoke、`install.ps1` は PowerShell から PATH の範囲を Process にして `nene-pulse --version` まで）
 
 ## 結果
 
