@@ -14,7 +14,7 @@
 | Phase 3-2 差分・画面状態・キー・雨（Engine） | ✅ 2026-12-27（Issue #5） |
 | Phase 3-3 描画・端末・`/proc` の読み取り・実行ファイル | ✅ 2026-12-28（Issue #7・ADR 0005） |
 | Phase 4 公開の経路（make release・install.sh・install.ps1・README） | ✅ 2026-12-29（Issue #9・ADR 0006） |
-| Phase 4 実機の確認と画面写真 | ⏸ 施主の手番（Issue #9） |
+| Phase 4 実機の確認と画面写真 | ✅ 2026-12-29（施主が Windows Terminal で動かした・README に画面写真 3 枚・Issue #9） |
 | Phase 4 Release の公開 | ⏸ 施主の確認待ち（Q5） |
 
 ## 動くもの
@@ -30,10 +30,9 @@
 ## 動かないもの
 
 - Release はまだ無い。`install.sh` と `install.ps1` の 1 行からの導入は、公開してから確かめる（未）
-- Windows Terminal の実機での確認（罫線・1/8 ブロックの見え方）。疑似端末の smoke は代わりにならない（QLT-013）
 - `main` への直接 push・force push が拒まれることは試していない（ruleset の読み戻しと PR の `BLOCKED` で代える・gate-proofs 第 4 節）
 
 ## 次の 1 手
 
-施主の確認待ち: (1) Windows Terminal で動かして見え方を確かめ、画面写真を README に載せる、(2) Release v0.1.0 を公開してよいか（Q5）。
+施主の確認待ち: Release v0.1.0 を公開してよいか（Q5）。
 GO が出たら、clean な `main` から `make release TAG=v0.1.0` で作り直し、Release に配布物と `SHA256SUMS` を載せ、再ダウンロードして照合する（ADR 0006）。
