@@ -6,7 +6,7 @@ Ubuntu（WSL2）と Windows Terminal のための、Swift で書いた端末の�
 Swift の小さな端末プログラムの NeNe シリーズの 1 つです。兄弟に [NeNe Bolt](https://github.com/hideyukiMORI/nene-bolt)、
 [NeNe Swarm](https://github.com/hideyukiMORI/nene-swarm)、[NeNe Gambit](https://github.com/hideyukiMORI/nene-gambit) があります。
 
-![Windows Terminal で動く NeNe Pulse（Digital Rain のテーマ）](docs/images/digital-rain.png)
+![Windows Terminal で動く NeNe Pulse（Neon Green のテーマ）](docs/images/neon-green.png)
 
 [![release](https://img.shields.io/github/v/release/hideyukiMORI/nene-pulse)](https://github.com/hideyukiMORI/nene-pulse/releases/latest)
 ![platform](https://img.shields.io/badge/platform-Linux%20x86__64%20%2F%20WSL2-555)
@@ -14,7 +14,7 @@ Swift の小さな端末プログラムの NeNe シリーズの 1 つです。�
 
 [English](README.md) · **日本語**
 
-🧪 **ベータ版です。** [v0.1.0](https://github.com/hideyukiMORI/nene-pulse/releases/tag/v0.1.0) をベータとして公開しています。画面写真は Windows Terminal（120×30）で撮ったものです。
+🧪 **ベータ版です。** [v0.1.0](https://github.com/hideyukiMORI/nene-pulse/releases/tag/v0.1.0) をベータとして公開しています。画面写真は Windows Terminal で撮ったものです。
 
 ---
 
@@ -67,6 +67,8 @@ nene-pulse --help
 ![Cyberpunk のテーマ](docs/images/cyberpunk.png)
 
 ![Amber CRT のテーマ](docs/images/amber-crt.png)
+
+![Ice Blue のテーマ](docs/images/ice-blue.png)
 
 | 起動オプション | |
 | --- | --- |

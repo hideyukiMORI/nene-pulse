@@ -7,7 +7,7 @@ One binary, no external libraries, no ncurses.
 Part of the NeNe series of small Swift terminal programs, alongside [NeNe Bolt](https://github.com/hideyukiMORI/nene-bolt),
 [NeNe Swarm](https://github.com/hideyukiMORI/nene-swarm) and [NeNe Gambit](https://github.com/hideyukiMORI/nene-gambit).
 
-![NeNe Pulse in Windows Terminal, the Digital Rain theme](docs/images/digital-rain.png)
+![NeNe Pulse in Windows Terminal, the Neon Green theme](docs/images/neon-green.png)
 
 [![release](https://img.shields.io/github/v/release/hideyukiMORI/nene-pulse)](https://github.com/hideyukiMORI/nene-pulse/releases/latest)
 ![platform](https://img.shields.io/badge/platform-Linux%20x86__64%20%2F%20WSL2-555)
@@ -15,7 +15,7 @@ Part of the NeNe series of small Swift terminal programs, alongside [NeNe Bolt](
 
 **English** · [日本語](README.ja.md)
 
-🧪 **Beta.** [v0.1.0](https://github.com/hideyukiMORI/nene-pulse/releases/tag/v0.1.0) is out as a beta. The screenshots are from Windows Terminal (120×30).
+🧪 **Beta.** [v0.1.0](https://github.com/hideyukiMORI/nene-pulse/releases/tag/v0.1.0) is out as a beta. The screenshots are from Windows Terminal.
 
 ---
 
@@ -66,6 +66,8 @@ and only the cells that changed are written.
 ![The Cyberpunk theme](docs/images/cyberpunk.png)
 
 ![The Amber CRT theme](docs/images/amber-crt.png)
+
+![The Ice Blue theme](docs/images/ice-blue.png)
 
 | Option | |
 | --- | --- |
