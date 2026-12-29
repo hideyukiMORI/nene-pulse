@@ -9,18 +9,17 @@ Part of the NeNe series of small Swift terminal programs, alongside [NeNe Bolt](
 
 ![NeNe Pulse in Windows Terminal, the Digital Rain theme](docs/images/digital-rain.png)
 
+[![release](https://img.shields.io/github/v/release/hideyukiMORI/nene-pulse)](https://github.com/hideyukiMORI/nene-pulse/releases/latest)
 ![platform](https://img.shields.io/badge/platform-Linux%20x86__64%20%2F%20WSL2-555)
 ![license](https://img.shields.io/badge/license-MIT-555)
 
 **English** · [日本語](README.ja.md)
 
-🚧 **Not released yet.** Everything below works from a source build. The screenshots are from Windows Terminal (120×30).
+🧪 **Beta.** [v0.1.0](https://github.com/hideyukiMORI/nene-pulse/releases/tag/v0.1.0) is out as a beta. The screenshots are from Windows Terminal (120×30).
 
 ---
 
 ## Install
-
-Once a release is out:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/hideyukiMORI/nene-pulse/main/install.sh | bash
@@ -42,7 +41,7 @@ irm https://raw.githubusercontent.com/hideyukiMORI/nene-pulse/main/install.ps1 |
 It runs the same installer inside your default WSL distribution, then puts a small `nene-pulse.cmd` in `%LOCALAPPDATA%\nene-pulse\bin` and adds that folder to your user PATH.
 Set `NENE_PULSE_DISTRO` to use another distribution.
 
-Until then, from a clone: `swift build -c release && .build/release/nene-pulse` (Swift 6.4.1).
+From a clone instead: `swift build -c release && .build/release/nene-pulse` (Swift 6.4.1).
 
 ## How to use it
 

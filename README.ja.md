@@ -8,18 +8,19 @@ Swift の小さな端末プログラムの NeNe シリーズの 1 つです。�
 
 ![Windows Terminal で動く NeNe Pulse（Digital Rain のテーマ）](docs/images/digital-rain.png)
 
+[![release](https://img.shields.io/github/v/release/hideyukiMORI/nene-pulse)](https://github.com/hideyukiMORI/nene-pulse/releases/latest)
 ![platform](https://img.shields.io/badge/platform-Linux%20x86__64%20%2F%20WSL2-555)
 ![license](https://img.shields.io/badge/license-MIT-555)
 
 [English](README.md) · **日本語**
 
-🚧 **まだ公開していません。** 以下はソースからビルドして動くものです。画面写真は Windows Terminal（120×30）で撮ったものです。
+🧪 **ベータ版です。** [v0.1.0](https://github.com/hideyukiMORI/nene-pulse/releases/tag/v0.1.0) をベータとして公開しています。画面写真は Windows Terminal（120×30）で撮ったものです。
 
 ---
 
 ## 入れ方
 
-公開したら、次の 1 行で入ります。
+次の 1 行で入ります。
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/hideyukiMORI/nene-pulse/main/install.sh | bash
@@ -41,7 +42,7 @@ irm https://raw.githubusercontent.com/hideyukiMORI/nene-pulse/main/install.ps1 |
 既定の WSL の中で同じインストーラを動かし、`%LOCALAPPDATA%\nene-pulse\bin` に小さな `nene-pulse.cmd` を置いて、そのフォルダをユーザーの PATH に足します。
 別の WSL を使うときは `NENE_PULSE_DISTRO` を指定してください。
 
-公開までは、clone して `swift build -c release && .build/release/nene-pulse` で動かせます（Swift 6.4.1）。
+clone して動かすなら `swift build -c release && .build/release/nene-pulse` です（Swift 6.4.1）。
 
 ## 使い方
 
