@@ -7,12 +7,14 @@ One binary, no external libraries, no ncurses.
 Part of the NeNe series of small Swift terminal programs, alongside [NeNe Bolt](https://github.com/hideyukiMORI/nene-bolt),
 [NeNe Swarm](https://github.com/hideyukiMORI/nene-swarm) and [NeNe Gambit](https://github.com/hideyukiMORI/nene-gambit).
 
+![NeNe Pulse in Windows Terminal, the Digital Rain theme](docs/images/digital-rain.png)
+
 ![platform](https://img.shields.io/badge/platform-Linux%20x86__64%20%2F%20WSL2-555)
 ![license](https://img.shields.io/badge/license-MIT-555)
 
 **English** · [日本語](README.ja.md)
 
-🚧 **Not released yet.** Everything below works from a source build. It has been checked in a pseudo-terminal only; screenshots from Windows Terminal will follow.
+🚧 **Not released yet.** Everything below works from a source build. The screenshots are from Windows Terminal (120×30).
 
 ---
 
@@ -61,6 +63,10 @@ and only the cells that changed are written.
 | `t` | Next colour theme (Neon Green, Cyberpunk, Amber CRT, Ice Blue, Digital Rain) |
 | `c` `m` | Sort the processes by CPU or by memory |
 | `[` `]` | Rain density |
+
+![The Cyberpunk theme](docs/images/cyberpunk.png)
+
+![The Amber CRT theme](docs/images/amber-crt.png)
 
 | Option | |
 | --- | --- |

@@ -159,5 +159,5 @@ Waivers: none | WVR-NNNN
 
 - 動くもの: `make check`（テスト 115 件・疑似端末の smoke を含む）・`nene-pulse`（6 つのパネル・テーマ 5 種・デジタルレイン・1 秒に 30 フレーム・ADR 0005）
 - 公開の経路: `make release TAG=v<版>`・`install.sh`・`install.ps1`（ADR 0006）。**Release はまだ作っていない（施主の確認待ち・Q5）**
-- 無いもの: Windows Terminal の実機の画面写真（Phase 4）
+- 実機: 施主が Windows Terminal で動かし、README に実機の画面写真 3 枚（2026-12-29・gate-proofs 第 5 節）
 - 施主の決定は [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) にそろっている。決定を覆したくなった点や、要件に無い機能を足したくなった点は、自分で決めずに施主に聞く

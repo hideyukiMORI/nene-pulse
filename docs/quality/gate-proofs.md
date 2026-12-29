@@ -214,4 +214,6 @@ CI: GitHub Actions `ubuntu-22.04` / Swift 6.4.1（固定の tarball・`eng/insta
 
 ## 5. 環境依存の確認（QLT-013）
 
-（まだ無い。端末の表示の確認は Phase 3 で Windows Terminal を使って記録する）
+| 日付 | 環境 | 手順 | 見たこと |
+| --- | --- | --- | --- |
+| 2026-12-29 | 施主の Windows Terminal（WSL2 の Ubuntu・120×30）・main の 4cfda9c の `.build/release/nene-pulse` | 起動して `t` でテーマを切り替え、Digital Rain・Cyberpunk・Amber CRT の 3 つを画面写真に撮った（`docs/images/`。タブの帯を切り落として減色しただけで、合成していない） | 罫線の枠は途切れず、角もつながる。使用率のバーと履歴のグラフのブロック、矢印（↓↑）、並べ替えの印は 1 桁に収まり、列がずれない。Neon Green と Ice Blue の 2 つは写真が無く、ここでは確かめていない |

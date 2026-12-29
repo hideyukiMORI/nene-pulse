@@ -6,12 +6,14 @@ Ubuntu（WSL2）と Windows Terminal のための、Swift で書いた端末の�
 Swift の小さな端末プログラムの NeNe シリーズの 1 つです。兄弟に [NeNe Bolt](https://github.com/hideyukiMORI/nene-bolt)、
 [NeNe Swarm](https://github.com/hideyukiMORI/nene-swarm)、[NeNe Gambit](https://github.com/hideyukiMORI/nene-gambit) があります。
 
+![Windows Terminal で動く NeNe Pulse（Digital Rain のテーマ）](docs/images/digital-rain.png)
+
 ![platform](https://img.shields.io/badge/platform-Linux%20x86__64%20%2F%20WSL2-555)
 ![license](https://img.shields.io/badge/license-MIT-555)
 
 [English](README.md) · **日本語**
 
-🚧 **まだ公開していません。** 以下はソースからビルドして動くものです。確かめたのは疑似端末だけで、Windows Terminal の画面写真は後から載せます。
+🚧 **まだ公開していません。** 以下はソースからビルドして動くものです。画面写真は Windows Terminal（120×30）で撮ったものです。
 
 ---
 
@@ -60,6 +62,10 @@ nene-pulse --help
 | `t` | 次のテーマ（Neon Green・Cyberpunk・Amber CRT・Ice Blue・Digital Rain） |
 | `c` `m` | プロセスを CPU 順・メモリ順に並べます |
 | `[` `]` | 雨の量 |
+
+![Cyberpunk のテーマ](docs/images/cyberpunk.png)
+
+![Amber CRT のテーマ](docs/images/amber-crt.png)
 
 | 起動オプション | |
 | --- | --- |
