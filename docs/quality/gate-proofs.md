@@ -216,4 +216,5 @@ CI: GitHub Actions `ubuntu-22.04` / Swift 6.4.1（固定の tarball・`eng/insta
 
 | 日付 | 環境 | 手順 | 見たこと |
 | --- | --- | --- | --- |
-| 2026-12-29 | 施主の Windows Terminal（WSL2 の Ubuntu・120×30）・main の 4cfda9c の `.build/release/nene-pulse` | 起動して `t` でテーマを切り替え、Digital Rain・Cyberpunk・Amber CRT の 3 つを画面写真に撮った（`docs/images/`。タブの帯を切り落として減色しただけで、合成していない） | 罫線の枠は途切れず、角もつながる。使用率のバーと履歴のグラフのブロック、矢印（↓↑）、並べ替えの印は 1 桁に収まり、列がずれない。Neon Green と Ice Blue の 2 つは写真が無く、ここでは確かめていない |
+| 2026-12-29 | 施主の Windows Terminal（WSL2 の Ubuntu・120×30）・main の 4cfda9c の `.build/release/nene-pulse` | 起動して `t` でテーマを切り替え、Digital Rain・Cyberpunk・Amber CRT の 3 つを画面写真に撮った（この 3 枚は Issue #13 で下の行の写真に差し替えた） | 罫線の枠は途切れず、角もつながる。使用率のバーと履歴のグラフのブロック、矢印（↓↑）、並べ替えの印は 1 桁に収まり、列がずれない。Neon Green と Ice Blue の 2 つは写真が無く、ここでは確かめていない |
+| 2026-12-29 | 施主の Windows Terminal の PowerShell のタブ（120×29）・`install.ps1` が置いた `nene-pulse.cmd` から起動した v0.1.0 の配布物 | 起動して `t` でテーマを切り替え、Neon Green・Cyberpunk・Amber CRT・Ice Blue の 4 つを画面写真に撮った（`docs/images/`。タブの帯を切り落として減色しただけで、合成していない） | 4 つのテーマとも、罫線の枠は途切れず、ブロック・矢印・並べ替えの印は 1 桁に収まり、列がずれない。PowerShell から `nene-pulse.cmd` で画面が出る。Digital Rain のテーマは上の行で見た |

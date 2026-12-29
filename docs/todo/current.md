@@ -14,7 +14,7 @@
 | Phase 3-2 差分・画面状態・キー・雨（Engine） | ✅ 2026-12-27（Issue #5） |
 | Phase 3-3 描画・端末・`/proc` の読み取り・実行ファイル | ✅ 2026-12-28（Issue #7・ADR 0005） |
 | Phase 4 公開の経路（make release・install.sh・install.ps1・README） | ✅ 2026-12-29（Issue #9・ADR 0006） |
-| Phase 4 実機の確認と画面写真 | ✅ 2026-12-29（施主が Windows Terminal で動かした・README に画面写真 3 枚・Issue #9） |
+| Phase 4 実機の確認と画面写真 | ✅ 2026-12-29（施主が Windows Terminal で動かした・README に画面写真 4 枚・Issue #9・#13） |
 | Phase 4 Release の公開 | ✅ 2026-12-29（v0.1.0・ベータ・施主の GO・再ダウンロードして照合・1 行導入を確認） |
 
 ## 動くもの
@@ -33,4 +33,4 @@
 
 ## 次の 1 手
 
-決まっている次の作業は無い。Neon Green と Ice Blue のテーマは実機の画面写真が無い（gate-proofs 第 5 節）。
+決まっている次の作業は無い。
